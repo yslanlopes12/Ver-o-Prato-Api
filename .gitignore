@@ -1,0 +1,19 @@
+# Crie um arquivo .gitignore
+echo "venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.env.local
+.env.production
+.venv
+.env/
+.DS_Store
+*.sqlite3
+*.db
+migrations/
+.coverage
+htmlcov/
+.pytest_cache/
+*.log" > .gitignore

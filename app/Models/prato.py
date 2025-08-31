@@ -1,0 +1,18 @@
+from sqlalchemy import Column, String, Text, DateTime
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.sql import func
+import uuid
+from Data.database import Base
+
+class Prato(Base):
+    __tablename__ = "pratos"
+
+    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    nome = Column(String(150), nullable=False)
+    origem = Column(Text, nullable=False)
+    ingredientes = Column(Text, nullable=False)
+    modo_preparo = Column(Text, nullable=False)
+    valor_cultural = Column(Text)
+    info_nutricional = Column(Text)
+    imagem_url = Column(String)
+    criado_em = Column(DateTime(timezone=True), server_default=func.now())
