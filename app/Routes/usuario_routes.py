@@ -2,7 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 import logging
 from sqlalchemy.orm import Session
 from typing import List
-from Data.database import SessionLocal
+from app.Data.database import SessionLocal
 from app.Schemas.usuario import UsuarioCreate, UsuarioOut
 from app.Controllers import usuario_controller
 

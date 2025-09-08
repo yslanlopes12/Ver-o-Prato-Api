@@ -1,13 +1,10 @@
 from fastapi import FastAPI
-from app.Routes import usuario_routes, prato_routes
+from app.Routes.routes import RoutesIncluder
 
 app = FastAPI(title="Ver-o-Prato API")
 
-app.include_router(usuario_routes.router)
-app.include_router(prato_routes.router)
-# app.include_router(historico_routes.router)
-# app.include_router(favorito_routes.router)
-# app.include_router(auth_routes.router)
+
+RoutesIncluder.include_routes(app) # Inclui todas as rotas de uma vez só
 
 @app.get("/health")
 def health():

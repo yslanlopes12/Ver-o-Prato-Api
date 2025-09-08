@@ -2,7 +2,7 @@ from sqlalchemy import Column, String, DateTime
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.sql import func
 import uuid
-from Data.database import Base
+from app.Data.database import Base
 
 class Usuario(Base):
     __tablename__ = "usuarios"

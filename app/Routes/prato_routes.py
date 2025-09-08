@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from typing import List
-from Data.database import SessionLocal
+from app.Data.database import SessionLocal
 from app.Schemas.prato import PratoCreate, PratoOut
 from app.Repositories import prato_repository
 

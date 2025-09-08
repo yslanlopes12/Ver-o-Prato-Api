@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 from app.Models.prato import Prato
-from app.Schemas.prato import PratoCreate
+from app.Schemas.prato import PratoBase
 
-def create_prato(db: Session, prato: PratoCreate):
+def create_prato(db: Session, prato: PratoBase):
     db_prato = Prato(**prato.dict())
     db.add(db_prato)
     db.commit()
