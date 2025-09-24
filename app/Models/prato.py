@@ -11,7 +11,7 @@ class Prato(Base):
     nome = Column(String(150), nullable=False)
     origem = Column(Text, nullable=False)
     ingredientes = Column(Text, nullable=False)
-    modo_preparo = Column(Text, nullable=False)
+    receita = Column(Text, nullable=False)
     valor_cultural = Column(Text)
     info_nutricional = Column(Text)
     imagem_url = Column(String)

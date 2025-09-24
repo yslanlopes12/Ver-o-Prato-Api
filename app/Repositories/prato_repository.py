@@ -3,7 +3,7 @@ from app.Models.prato import Prato
 from app.Schemas.prato import PratoBase
 
 def create_prato(db: Session, prato: PratoBase):
-    db_prato = Prato(**prato.dict())
+    db_prato = Prato(**prato.model_dump())
     db.add(db_prato)
     db.commit()
     db.refresh(db_prato)

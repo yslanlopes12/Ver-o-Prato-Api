@@ -6,7 +6,7 @@ class PratoBase(BaseModel):
     nome: str
     origem: str
     ingredientes: str
-    modo_preparo: str
+    receita: str
     valor_cultural: str 
     info_nutricional: str 
     imagem_url: str 
