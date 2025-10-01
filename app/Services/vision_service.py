@@ -1,22 +1,40 @@
+# app/services/vision_service.py
+import os
 import requests
-from app.Core.Config import settings
+from dotenv import load_dotenv
 
-def identificar_prato(image_url: str):
+# Carrega variáveis do .env
+load_dotenv()
+
+CUSTOM_VISION_ENDPOINT = os.getenv("AZURE_VISION_ENDPOINT")
+CUSTOM_VISION_KEY = os.getenv("AZURE_VISION_KEY")
+
+def predict_image(image_bytes: bytes):
+    """
+    Envia a imagem para o Custom Vision e retorna as predições em porcentagem.
+    """
+    if not CUSTOM_VISION_ENDPOINT or not CUSTOM_VISION_KEY:
+        raise ValueError("Azure Custom Vision endpoint ou key não configurados no .env")
+
     headers = {
-        "Ocp-Apim-Subscription-Key": settings.AZURE_VISION_KEY,
-        "Content-Type": "application/json"
+        "Prediction-Key": CUSTOM_VISION_KEY,
+        "Content-Type": "application/octet-stream"
     }
-    params = {"visualFeatures": "Description,Tags"}
-    body = {"url": image_url}
 
-    response = requests.post(
-        f"{settings.AZURE_VISION_ENDPOINT}/vision/v3.2/analyze",
-        headers=headers,
-        params=params,
-        json=body
-    )
+    response = requests.post(CUSTOM_VISION_ENDPOINT, headers=headers, data=image_bytes)
 
-    if response.status_code == 200:
-        return response.json()
-    else:
-        return {"erro": response.text}
+    # DEBUG: caso algo dê errado
+    print("Status:", response.status_code)
+    print("Body:", response.text)
+
+    response.raise_for_status()
+    data = response.json()
+
+    results = []
+    for prediction in data.get("predictions", []):
+        results.append({
+            "tag": prediction["tagName"],
+            "probability_percent": round(prediction["probability"] * 100, 2)
+        })
+
+    return results

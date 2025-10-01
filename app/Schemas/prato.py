@@ -6,11 +6,12 @@ class PratoBase(BaseModel):
     nome: str
     origem: str
     ingredientes: str
-    receita: str
+    receita_url: str
     valor_cultural: str 
     info_nutricional: str 
     imagem_url: str 
     criado_em: datetime | None = None
+    descricao: str
 
 class PratoCreate(PratoBase):
     pass
