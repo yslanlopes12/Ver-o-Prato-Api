@@ -13,20 +13,7 @@ CUSTOM_VISION_ENDPOINT = os.getenv("AZURE_VISION_ENDPOINT")
 CUSTOM_VISION_KEY = os.getenv("AZURE_VISION_KEY")
 
 def predict_image(image_bytes: bytes) -> List[Dict[str, Any]]:
-    """
-    Envia um array de bytes de uma imagem para a API do Azure Custom Vision
-    e retorna uma lista de predições formatadas.
-
-    Args:
-        image_bytes: Os dados da imagem em formato de bytes.
-
-    Raises:
-        ValueError: Se as credenciais da Azure não estiverem configuradas no .env.
-        requests.exceptions.HTTPError: Se a API da Azure retornar um erro.
-
-    Returns:
-        Uma lista de dicionários, cada um contendo a tag e a probabilidade em porcentagem.
-    """
+    
     if not CUSTOM_VISION_ENDPOINT or not CUSTOM_VISION_KEY:
         raise ValueError("As variáveis AZURE_VISION_ENDPOINT ou AZURE_VISION_KEY não estão configuradas no arquivo .env")
 
