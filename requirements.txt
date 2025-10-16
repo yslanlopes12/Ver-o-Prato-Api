@@ -84,7 +84,7 @@ python-dotenv==1.1.0
 python-jose==3.5.0
 python-multipart==0.0.20
 pytz==2024.2
-pywin32==308
+//pywin32==308
 PyYAML==6.0.3
 pyzmq==26.2.0
 realtime==2.4.3
