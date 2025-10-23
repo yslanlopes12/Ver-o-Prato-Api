@@ -2,7 +2,7 @@ from datetime import datetime
 from pydantic import BaseModel, EmailStr, validator
 import uuid
 
-# --- BASE ---
+# -- BASE --
 # Schema com os campos que podem ser compartilhados
 class UsuarioBase(BaseModel):
     nome: str
