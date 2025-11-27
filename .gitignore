@@ -11,3 +11,6 @@ migrations/
 htmlcov/
 .pytest_cache/
 *.log" > .gitignore
+venv/
+__pycache__/
+*.pyc

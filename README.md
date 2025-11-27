@@ -1,9 +1,11 @@
 # 🍽️ Ver-o-Prato API
+
 API desenvolvida em **FastAPI** para gerenciamento de pratos e usuários.
 
 ---
 
 ## 📋 Pré-requisitos
+
 - Python 3.8+
 - Git
 - pip (gerenciador de pacotes Python)
@@ -13,6 +15,7 @@ API desenvolvida em **FastAPI** para gerenciamento de pratos e usuários.
 ## 🚀 Como começar
 
 ### 1. Acessar o repositório
+
 ```bash
 # Clone o repositório
 git clone https://github.com/seu-usuario/veroprato-api.git
@@ -36,7 +39,7 @@ pip install -r requirements.txt
 uvicorn Main:app --reload
 
 # Ou rodar com FastAPI CLI
-fastapi dev Main.py
+fastapi dev main.py
 
 👉 A API estará disponível em: http://localhost:8000
 
@@ -180,3 +183,4 @@ git push origin feat/nova-feature
 #Abra um Pull Reques
 
 Quer que eu adicione também **badges de status** (Python, FastAPI, GitHub Actions) no topo do README para deixar com cara de projeto profissional?
+```
