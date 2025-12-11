@@ -1,15 +1,16 @@
 from passlib.context import CryptContext
+from passlib.exc import UnknownHashError
 
-# --- A ÚNICA MUDANÇA É AQUI ---
-# Trocamos "bcrypt" por "argon2". A passlib cuida de todo o resto.
+# Usa argon2 (sem limite de 72 caracteres e mais seguro).
 pwd_context = CryptContext(schemes=["argon2"], deprecated="auto")
 
+
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verifica uma senha plana contra uma senha com hash."""
-    # Com Argon2, não precisamos mais truncar a senha!
-    return pwd_context.verify(plain_password, hashed_password)
+    try:
+        return pwd_context.verify(plain_password, hashed_password)
+    except UnknownHashError:
+        return False
+
 
 def get_password_hash(password: str) -> str:
-    """Cria o hash de uma senha."""
-    # Com Argon2, não precisamos mais truncar a senha!
     return pwd_context.hash(password)
